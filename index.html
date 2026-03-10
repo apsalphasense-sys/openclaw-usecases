@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Use Cases - ไอเดียการใช้งาน AI Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #00d9ff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.3);
+            border: 1px solid #a855f7;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #d8b4fe;
+        }
+        
+        .intro {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .intro h2 {
+            color: #00d9ff;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .intro p {
+            color: #d1d5db;
+        }
+        
+        .category {
+            margin-bottom: 50px;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(168, 85, 247, 0.5);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+        }
+        
+        .category h2 {
+            font-size: 1.8rem;
+            color: #fff;
+        }
+        
+        .use-case-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #00d9ff;
+            transition: all 0.3s ease;
+        }
+        
+        .use-case-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(5px);
+        }
+        
+        .use-case-card h3 {
+            color: #00d9ff;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .use-case-card p {
+            color: #d1d5db;
+            margin-bottom: 15px;
+        }
+        
+        .example-box {
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .example-box .label {
+            color: #d8b4fe;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .example-box p {
+            color: #f3e8ff;
+            margin: 0;
+            font-style: italic;
+        }
+        
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tool-tag {
+            background: rgba(0, 217, 255, 0.2);
+            color: #00d9ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .highlight-section {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(0, 217, 255, 0.2));
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            text-align: center;
+            border: 2px solid rgba(168, 85, 247, 0.5);
+        }
+        
+        .highlight-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .highlight-section p {
+            font-size: 1.1rem;
+            color: #d1d5db;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00d9ff;
+        }
+        
+        .stat-label {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: #6b7280;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .category h2 { font-size: 1.4rem; }
+            .stats { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦋 OpenClaw Use Cases</h1>
+            <p class="subtitle">ไอเดียการใช้งาน AI Agent ที่มีประโยชน์สำหรับชีวิตและงาน</p>
+            <span class="badge">🤖 Open-Source Personal AI Assistant</span>
+        </header>
+
+        <div class="intro">
+            <h2>OpenClaw คืออะไร?</h2>
+            <p>OpenClaw (เดิมชื่อ Moltbot และ Clawdbot) เป็น Open-Source AI Assistant ที่ทำงานบนเครื่องของคุณเอง มีความสามารถในการจดจำบริบทข้อความ ทำงานอัตโนมัติ และเชื่อมต่อกับแอปต่างๆ ได้มากกว่า 50 แอป รวมถึง Discord, WhatsApp, Telegram, Slack และอื่นๆ อีกมากมาย</p>
+        </div>
+
+        <div class="highlight-section">
+            <h2>🚀 ทำไมต้องใช้ OpenClaw?</h2>
+            <p>OpenClaw ไม่ใช่แค่ Chatbot ธรรมดา แต่เป็น <strong>Personal AI Agent</strong> ที่สามารถทำงานจริงได้ ไม่ว่าจะเป็นการรันโค้ด จัดการไฟล์ ควบคุม Browser หรือแม้แต่ควบคุมอุปกรณ์ Smart Home</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Integrations</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">AgentSkills</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">Free</div>
+                    <div class="stat-label">Open Source</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <span class="category-icon">💻</span>
+                <h2>1. สำหรับนักพัฒนา (Developer)</h2>
+            </div>
+            
+            <div class="use-case-card">
+                <h3>🤖 รัน Coding Agent ตอนนอน</h3>
+                <p>ตั้งค่าให้ OpenClaw รัน coding agents ขณะที่คุณนอนหลับ ให้มัน debug, refactor หรือเขียนโค้ดใหม่</p>
+                <div class="tools-list">
+                    <span class="tool-tag">GitHub</span>
+                    <span class="tool-tag">Claude Code</span>
+                    <span class="tool-tag">Cron Jobs</span>
+                </div>
+                <div class="example-box">
+                    <div class="label">💡 ตัวอย่างจริง</div>
+                    <p>"ตอนนี้ Mike Manzano ใช้ OpenClaw รัน coding agents ตอนกลางคืน และตื่นมาเจอว่าโค้ดถูกเขียนเสร็จแล้ว"</p>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>🐛 Auto Debugging</h3>
+                <p>ให้ OpenClaw สแกนโค้ด หา bug และแก้ไขอัตโนมัติ หรือรัน test ทุกครั้งที่ push code</p>
+                <div class="tools-list">
+                    <span class="tool-tag">GitHub</span>
+                    <span class="tool-tag">npm/yarn</span>
+                    <span class="tool-tag">Docker</span>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>📦 DevOps Automation</h3>
+                <p>จัดการ deployment, monitoring และ server maintenance อัตโนมัติ</p>
+                <div class="tools-list">
+                    <span class="tool-tag">DigitalOcean</span>
+                    <span class="tool-tag">AWS</span>
+                    <span class="tool-tag">Webhooks</span>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>🛠️ สร้าง App จาก Prompt</h3>
+                <p>บอก OpenClaw ว่าต้องการ app หน้าตาอย่างไร แล้วให้มันสร้างให้เลย</p>
+                <div class="example-box">
+                    <div class="label">💡 ตัวอย่างจริง</div>
+                    <p>"Andy Griffiths ใช้ OpenClaw สร้าง Laravel app ได้ภายในเวลาดื่มกาแฟ一杯"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <span class="category-icon">📱</span>
+                <h2>2. การสื่อสาร & โซเชียล (Communication)</h2>
+            </div>
+            
+            <div class="use-case-card">
+                <h3>🐦 เขียนและตั้งเวลาโพสต์</h3>
+                <p>ให้ OpenClaw ช่วยเขียน content และตั้งเวลาโพสต์ลง Twitter/X หรือ Bluesky</p>
+                <div class="tools-list">
+                    <span class="tool-tag">Twitter/X</span>
+                    <span class="tool-tag">Bluesky</span>
+                    <span class="tool-tag">Discord</span>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>📧 จัดการ Email</h3>
+                <p>ตอบ email, จัดลำดับความสำคัญ หรือสรุป email ที่สำคัญ</p>
+                <div class="tools-list">
+                    <span class="tool-tag">Gmail</span>
+                    <span class="tool-tag">Google Calendar</span>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>💬 Chatbot สำหรับธุรกิจ</h3>
+                <p>สร้าง chatbot ที่ตอบลูกค้าอัตโนมัติผ่าน LINE, WhatsApp หรือ Discord</p>
+                <div class="tools-list">
+                    <span class="tool-tag">LINE</span>
+                    <span class="tool-tag">WhatsApp</span>
+                    <span class="tool-tag">Telegram</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <span class="category-icon">🏠</span>
+                <h2>3. Smart Home & IoT</h2>
+            </div>
+            
+            <div class="use-case-card">
+                <h3>💡 ควบคุมไฟและอุปกรณ์</h3>
+                <p>สั่งงานไฟ, เครื่องปรับอากาศ หรืออุปกรณ์ Smart Home ผ่าน chat</p>
+                <div class="tools-list">
+                    <span class="tool-tag">Philips Hue</span>
+                    <span class="tool-tag">Home Assistant</span>
+                    <span class="tool-tag">Elgato</span>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>🌡️ ตรวจสอบอุณหภูมิ/ความชื้น</h3>
+                <p>ให้ OpenClaw รายงานสภาพอากาศภายในบ้านอัตโนมัติ</p>
+                <div class="example-box">
+                    <div class="label">💡 ตัวอย่างจริง</div>
+                    <p>"Claude Code ค้นพบและยืนยันการควบคุมเครื่องกรองอากาศ Winix ได้ภายในไม่กี่นาที"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <span class="category-icon">🏥</span>
+                <h2>4. สุขภาพ & Lifestyle</h2>
+            </div>
+            
+            <div class="use-case-card">
+                <h3>🍎 ติดตามสุขภาพ</h3>
+                <p>ดึงข้อมูลจาก wearable devices และสรุปสถิติสุขภาพประจำวัน</p>
+                <div class="tools-list">
+                    <span class="tool-tag">Apple Health</span>
+                    <span class="tool-tag">Fitbit</span>
+                    <span class="tool-tag">Oura Ring</span>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>🥗 วางแผนอาหาร</h3>
+                <p>ให้ OpenClaw ช่วยวางเมนูอาหารประจำสัปดาห์และสั่งซื้อของอัตโนมัติ</p>
+                <div class="example-box">
+                    <div class="label">💡 ตัวอย่างจริง</div>
+                    <p>"Steve Caldwell ตั้งค่า OpenClaw ให้วางแผนอาหารประจำสัปดาห์ใน Notion ประหยัดเวลาทีมะ 1 ชั่วโมง"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <span class="category-icon">📊</span>
+                <h2>5. ธุรกิจ & การเงิน</h2>
+            </div>
+            
+            <div class="use-case-card">
+                <h3>🚗 เจรจาซื้อขายรถ</h3>
+                <p>ใช้ OpenClaw ช่วยเจรจาราคารถ วิเคราะห์ข้อมูลและเสนอราคา</p>
+                <div class="example-box">
+                    <div class="label">💡 ตัวอย่างจริง</div>
+                    <p>"AJ Stuyvenberg ใช้ OpenClaw ช่วยเจรจาซื้อรถคันใหม่"</p>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>🛒 สั่งซื้อของอัตโนมัติ</h3>
+                <p>ตั้งรายการของที่ต้องซื้อ แล้วให้ OpenClaw สั่งซื้อให้อัตโนมัติเมื่อถึงเวลา</p>
+                <div class="example-box">
+                    <div class="label">💡 ตัวอย่างจริง</div>
+                    <p>"André Foeken ใช้ OpenClaw ประสานงานการสั่งซื้อของจากซูเปอร์มาร์เก็ต"</p>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>📈 วิเคราะห์หุ้น/คริปโต</h3>
+                <p>ดึงข้อมูลตลาดและส่งรายงานประจำวัน</p>
+                <div class="tools-list">
+                    <span class="tool-tag">Yahoo Finance</span>
+                    <span class="tool-tag">CoinGecko</span>
+                    <span class="tool-tag">TradingView</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <span class="category-icon">🎨</span>
+                <h2>6. ความคิดสร้างสรรค์ & สื่อ</h2>
+            </div>
+            
+            <div class="use-case-card">
+                <h3>🎵 จัดการ Music</h3>
+                <p>ควบคุมการเล่นเพลง, สร้าง playlist หรือค้นหาเพลงใหม่ๆ</p>
+                <div class="tools-list">
+                    <span class="tool-tag">Spotify</span>
+                    <span class="tool-tag">Sonos</span>
+                    <span class="tool-tag">Apple Music</span>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>🖼️ สร้างภาพด้วย AI</h3>
+                <p>ใช้ AI image generation สร้างภาพตามที่บอก</p>
+                <div class="tools-list">
+                    <span class="tool-tag">DALL-E</span>
+                    <span class="tool-tag">Midjourney</span>
+                    <span class="tool-tag">Replicate</span>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>🎙️ Text-to-Speech</h3>
+                <p>แปลงข้อความเป็นเสียง หรือสร้าง podcast อัตโนมัติ</p>
+                <div class="tools-list">
+                    <span class="tool-tag">ElevenLabs</span>
+                    <span class="tool-tag">Azure TTS</span>
+                    <span class="tool-tag">WaveNet</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <span class="category-icon">📝</span>
+                <h2>7. Productivity & Notes</h2>
+            </div>
+            
+            <div class="use-case-card">
+                <h3>📋 จัดการ Task</h3>
+                <p>สร้าง todo list, ตั้ง remind หรืออัปเดตสถานะงานในแอปต่างๆ</p>
+                <div class="tools-list">
+                    <span class="tool-tag">Notion</span>
+                    <span class="tool-tag">Obsidian</span>
+                    <span class="tool-tag">Trello</span>
+                    <span class="tool-tag">Things 3</span>
+                    <span class="tool-tag">Apple Reminders</span>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>🔍 Research & หาข้อมูล</h3>
+                <p>ให้ OpenClaw ค้นหาข้อมูลจากเว็บและสรุปให้อัตโนมัติ</p>
+                <div class="tools-list">
+                    <span class="tool-tag">Brave Search</span>
+                    <span class="tool-tag">Tavily</span>
+                    <span class="tool-tag">Wikipedia</span>
+                </div>
+            </div>
+
+            <div class="use-case-card">
+                <h3>📄 สรุปเอกสาร</h3>
+                <p>อ่านไฟล์ PDF, Word หรือ websites แล้วสรุปให้</p>
+                <div class="tools-list">
+                    <span class="tool-tag">PDF</span>
+                    <span class="tool-tag">Websites</span>
+                    <span class="tool-tag">YouTube</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-section">
+            <h2>💰 ต้นทุนการใช้งาน</h2>
+            <p>OpenClaw เป็น <strong>Open-Source ฟรี</strong> ค่าใช้จ่ายเ� only มาจาก AI Model API ที่คุณเลือกใช้</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">$0</div>
+                    <div class="stat-label">OpenClaw</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">$0-50</div>
+                    <div class="stat-label">AI API / เดือน</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">$24+</div>
+                    <div class="stat-label">Server (Optional)</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🤖 ข้อมูลจาก DigitalOcean, OpenClaw Docs และ Community</p>
+            <p style="margin-top: 10px; opacity: 0.7;">อัปเดตล่าสุด: 10 มีนาคม 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
